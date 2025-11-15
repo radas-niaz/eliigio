@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eliigio — turn visitors into booked jobs</title>
+  <meta name="description" content="eliigio adds a tiny on-page savings & eligibility card that makes visitors confident to book with you. Proudly built in Canada.">
+  <style>
+    :root{
+      --ink:#0b1720;
+      --copy:#24323c;
+      --muted:#6c7a86;
+      --line:#e7eef2;
+      --bg:#ffffff;
+      --bg-soft:#f7fbfc;
+      --brand:#12b886;
+      --brand-2:#18dbc0;
+      --radius-lg:14px;
+      --radius-md:12px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial;
+      color:var(--copy);
+      background:var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    .container{max-width:1120px;margin-inline:auto;padding:24px 18px}
+    h1,h2,h3{color:var(--ink);margin:0 0 10px;line-height:1.2}
+    h1{font-size: clamp(2rem, 2.6vw + 1rem, 3rem)}
+    h2{font-size: clamp(1.35rem, 1.2vw + 1rem, 2rem)}
+    h3{font-size: clamp(1.05rem, .9vw + .9rem, 1.25rem)}
+    p{margin:0 0 10px}
+    .lead{font-size:1.08rem;color:#0f2330}
+    .muted{color:var(--muted)}
+    .section{padding:34px 0}
+    .alt{background:var(--bg-soft)}
+    .divider{height:1px;background:var(--line);margin:22px 0}
+    .btn{
+      appearance:none;
+      display:inline-block;
+      border-radius:var(--radius-md);
+      border:0;
+      padding:12px 18px;
+      font-weight:800;
+      color:#06251c;
+      text-decoration:none;
+      cursor:pointer;
+      background:linear-gradient(135deg,var(--brand),var(--brand-2));
+      box-shadow:0 10px 26px rgba(24,219,192,.2);
+      transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+      font-size:.97rem;
+    }
+    .btn:hover{
+      filter:brightness(1.05);
+      transform:translateY(-1px);
+      box-shadow:0 14px 32px rgba(6,24,38,.16);
+    }
+    .btn:focus-visible{
+      outline:2px solid var(--brand-2);
+      outline-offset:3px;
+    }
+    .btn.ghost{
+      background:#fff;
+      border:1px solid #cfe3e7;
+      color:var(--ink);
+      box-shadow:none;
+    }
+    .btn.ghost:hover{
+      filter:none;
+      transform:translateY(-1px);
+      box-shadow:0 8px 20px rgba(6,24,38,.08);
+    }
+    .cta-row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:#ffffffd9;
+      backdrop-filter:saturate(1.1) blur(8px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .logo-wrap{
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+    .logo-img{
+      height:30px;
+      width:auto;
+    }
+    .flag-pill{
+      font-size:.85rem;
+      padding:4px 8px;
+      border-radius:999px;
+      background:#eef6f7;
+      color:var(--muted);
+    }
+
+    .hero{
+      display:grid;
+      gap:22px;
+      grid-template-columns:1.25fr 1fr;
+      align-items:center;
+    }
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+    }
+    .hero-aside{
+      border:1px dashed #cfe3e7;
+      border-radius:var(--radius-lg);
+      padding:16px 14px;
+      background:#fff;
+    }
+    .hero-aside-header{
+      display:flex;
+      justify-content:space-between;
+      gap:8px;
+      align-items:flex-start;
+      margin-bottom:6px;
+    }
+    .pill{
+      font-size:.75rem;
+      padding:4px 8px;
+      border-radius:999px;
+      background:#e8faf6;
+      color:#055d45;
+      font-weight:600;
+      white-space:nowrap;
+    }
+
+    .bullets{
+      display:grid;
+      gap:10px;
+      margin-top:10px;
+    }
+    .b{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--brand),var(--brand-2));
+      margin-top:.55rem;
+      flex-shrink:0;
+    }
+    .list-clean{padding-left:1.1rem;margin:0}
+    .list-clean li{margin:.45rem 0}
+    .card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      box-shadow:0 8px 22px rgba(6,24,38,.05);
+    }
+    .pad{padding:16px}
+    .grid{display:grid;gap:14px}
+    .cols-2{grid-template-columns:1.2fr 1fr}
+    .cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media (max-width:900px){
+      .cols-2,.cols-3{grid-template-columns:1fr}
+    }
+    .footer{
+      border-top:1px solid var(--line);
+    }
+    .mini{font-size:.95rem}
+    .kicker{font-weight:800;color:#0f2330}
+    .tagline{font-size:.9rem;color:var(--muted)}
+
+    /* Modal styles */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      z-index:50;
+    }
+    .modal.hidden{
+      display:none;
+    }
+    .modal-backdrop{
+      position:absolute;
+      inset:0;
+      background:rgba(9,20,30,0.55);
+    }
+    .modal-content{
+      position:relative;
+      z-index:51;
+      max-width:480px;
+      width:90%;
+      background:#fff;
+      border-radius:var(--radius-lg);
+      box-shadow:0 18px 45px rgba(6,24,38,.25);
+      padding:20px 18px 18px;
+    }
+    .modal-close{
+      position:absolute;
+      top:10px;
+      right:12px;
+      border:0;
+      background:transparent;
+      font-size:20px;
+      cursor:pointer;
+      color:#6c7a86;
+    }
+    .field{
+      margin-bottom:12px;
+    }
+    .field label{
+      display:block;
+      font-size:.85rem;
+      margin-bottom:4px;
+      color:var(--muted);
+    }
+    .field input,
+    .field textarea{
+      width:100%;
+      padding:9px 10px;
+      border-radius:8px;
+      border:1px solid #d3dde3;
+      font:inherit;
+    }
+    .field textarea{
+      min-height:90px;
+      resize:vertical;
+    }
+    .status-text{
+      margin-top:8px;
+      font-size:.85rem;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <a href="#top" class="logo-wrap" style="text-decoration:none">
+          <img src="eliigio-logo.png" alt="eliigio logo" class="logo-img">
+        </a>
+        <span class="flag-pill">Proudly built in Canada 🇨🇦</span>
+      </div>
+      <!-- Button that opens the modal -->
+      <button type="button" class="btn js-open-consult">
+        Book a free consultation
+      </button>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="section">
+      <div class="container hero">
+        <div>
+          <h1>You’re losing booked jobs from your own website.</h1>
+          <p class="lead">
+            eliigio adds a tiny <strong>“Check eligibility (60s)”</strong> box to your service page.
+            It surfaces real rebates or discounts, asks a few quick questions, verifies the phone by SMS,
+            and sends you a ready-to-book lead.
+          </p>
+          <div class="bullets">
+            <div class="b"><span class="dot"></span><span><strong>More booked consultations</strong> — visitors see the value before they ever talk to you.</span></div>
+            <div class="b"><span class="dot"></span><span><strong>No fake numbers</strong> — leads are verified by SMS before they hit your inbox or CRM.</span></div>
+            <div class="b"><span class="dot"></span><span><strong>We do all the work</strong> — setup, savings research, and ongoing maintenance.</span></div>
+          </div>
+          <div class="cta-row" style="margin:16px 0 4px">
+            <button type="button" class="btn js-open-consult">
+              Book a free consultation
+            </button>
+            <a class="btn ghost" href="#contact">
+              Talk to a human
+            </a>
+          </div>
+          <p class="mini muted" style="margin-top:6px">
+            No long contracts. If it doesn’t increase booked jobs, you don’t keep it.
+          </p>
+        </div>
+
+        <!-- Product card style aside -->
+        <aside class="hero-aside card">
+          <div class="pad">
+            <div class="hero-aside-header">
+              <div>
+                <h3 style="margin:0 0 2px;">What eliigio is</h3>
+                <p class="mini tagline">A tiny on-page card that turns “maybe later” visitors into booked jobs.</p>
+              </div>
+              <span class="pill">Drop-in widget</span>
+            </div>
+            <p class="mini">
+              We add a lightweight card to your service pages that surfaces
+              <strong>real, local savings</strong> and <strong>clear conditions</strong> with trusted source badges.
+              Visitors can:
+            </p>
+            <ul class="list-clean mini" style="margin-top:6px">
+              <li>See estimated savings or incentives for their region</li>
+              <li>Answer a few quick eligibility questions</li>
+              <li>Confirm their phone by SMS</li>
+              <li>Book a call or site visit in one step</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- WHO WE HELP -->
+    <section class="section">
+      <div class="container">
+        <h2>Who we help</h2>
+        <p class="muted">
+          HVAC / Heat Pumps • Insulation • Windows &amp; Doors • LED / Lighting • Solar / EV •
+          Dental / Physio / Optometry / Massage • Clinics • Any SMB offering rebates,
+          incentives, financing, or promo pricing.
+        </p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- WHY BUSINESSES USE IT -->
+    <section class="section alt">
+      <div class="container">
+        <h2>Why businesses use it</h2>
+        <ul class="list-clean">
+          <li><strong>More booked consultations</strong> — value is shown right on the page, not hidden in fine print.</li>
+          <li><strong>Higher-intent enquiries</strong> — light eligibility checks filter out time-wasters and junk leads.</li>
+          <li><strong>Trust at a glance</strong> — local savings + clear conditions + source badge = less hesitation.</li>
+          <li><strong>Drop-in &amp; white-label</strong> — matches your brand, works with your existing forms or CRM.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- QUICK EXAMPLES -->
+    <section class="section" id="demo">
+      <div class="container">
+        <h2>Quick examples</h2>
+        <ul class="list-clean">
+          <li><strong>HVAC / Heat Pumps:</strong> “You may qualify for savings on this upgrade.” → more quote requests.</li>
+          <li><strong>Insulation:</strong> “Estimated savings available in your area.” → faster form fills.</li>
+          <li><strong>Windows &amp; Doors:</strong> “Potential incentives for efficient options.” → better consults.</li>
+          <li><strong>LED / Lighting (commercial):</strong> “Programs that reduce project cost.” → higher close rates.</li>
+          <li><strong>Dental / Physio:</strong> “Typical benefits coverage ranges.” → more booked slots.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CONTACT (basic info) -->
+    <section class="section alt" id="contact">
+      <div class="container">
+        <h2>Talk to a human</h2>
+        <p class="lead">
+          Prefer to email or text? Reach out with a quick note and we’ll show you a regional example.
+        </p>
+        <div class="mini muted" style="margin-top:8px;">
+          Call/Text 431-335-4245 • Email <a href="mailto:hello@eliigio.com">hello@eliigio.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section footer">
+    <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+      <div class="logo-wrap">
+        <img src="eliigio-logo.png" alt="eliigio logo" class="logo-img">
+      </div>
+      <div class="mini muted">
+        eliigio — Eligibility, simplified. • Proudly built in Canada 🇨🇦
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Get a Free Quote -->
+  <div class="modal hidden" id="consult-modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" type="button" aria-label="Close">&times;</button>
+      <h2 style="margin-top:4px;margin-bottom:6px;">Get a Free Quote</h2>
+      <p class="mini muted" style="margin-bottom:12px;">
+        Tell us a bit about your project and we’ll follow up with a quick, no-pressure consultation.
+      </p>
+
+      <form id="consult-form">
+        <div class="field">
+          <label for="cf-name">Full Name *</label>
+          <input id="cf-name" name="name" type="text" required>
+        </div>
+
+        <div class="field">
+          <label for="cf-phone">Phone Number *</label>
+          <input id="cf-phone" name="phone" type="tel" required>
+        </div>
+
+        <div class="field">
+          <label for="cf-email">Email Address *</label>
+          <input id="cf-email" name="email" type="email" required>
+        </div>
+
+        <div class="field">
+          <label for="cf-notes">Notes (Best time to Contact)</label>
+          <textarea id="cf-notes" name="notes" placeholder="Example: What kind of Business do you have."></textarea>
+        </div>
+
+        <!-- hidden field for {{time}} -->
+        <input type="hidden" name="time" id="cf-time">
+
+        <button type="submit" class="btn" style="margin-top:4px;">Submit request</button>
+        <div id="consult-status" class="status-text muted"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  <script>
+    // Init EmailJS with your PUBLIC KEY
+    (function(){
+      emailjs.init("1a-yThmybD9ep-a1q");
+    })();
+
+    // Modal logic
+    const modal = document.getElementById("consult-modal");
+    const openButtons = document.querySelectorAll(".js-open-consult");
+    const closeButton = modal.querySelector(".modal-close");
+    const backdrop = modal.querySelector(".modal-backdrop");
+
+    function openModal(){
+      modal.classList.remove("hidden");
+    }
+    function closeModal(){
+      modal.classList.add("hidden");
+    }
+
+    openButtons.forEach(btn => btn.addEventListener("click", openModal));
+    closeButton.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", closeModal);
+
+    // EmailJS form logic
+    const consultForm = document.getElementById("consult-form");
+    const statusEl = document.getElementById("consult-status");
+    const timeField = document.getElementById("cf-time");
+
+    consultForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      statusEl.textContent = "Sending...";
+
+      // Set time field for {{time}}
+      const now = new Date();
+      timeField.value = now.toLocaleString();
+
+      emailjs.sendForm("service_jsew65k", "template_g079qoj", this)
+        .then(() => {
+          statusEl.textContent = "Thanks! Your request has been sent. We'll reach out shortly.";
+          consultForm.reset();
+        })
+        .catch(err => {
+          console.error("EmailJS error:", err);
+          statusEl.textContent = "Something went wrong. Please try again or email us directly.";
+        });
+    });
+  </script>
+</body>
+</html>
